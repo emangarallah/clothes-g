@@ -2054,13 +2054,24 @@
       let drawerOpen = false;
       let noteTimer = null;
 
-      // Cart state (exact starting cart)
-      let nextCartId = 4;
-      let cart = [
-        { id: 1, k: 3, size: "M", qty: 1, isNew: false },
-        { id: 2, k: 4, size: "S", qty: 1, isNew: false },
-        { id: 3, k: 1, size: "M", qty: 1, isNew: false }
-      ];
+      // Start with an empty bag and persist shopping selections on this device.
+      function loadCart() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("maison-verrel-cart") || "[]");
+          if (!Array.isArray(saved)) return [];
+          return saved.filter((row) =>
+            Number.isInteger(row.id) && Number.isInteger(row.k) && row.k >= 0 && row.k < NAMES_EN.length &&
+            typeof row.size === "string" && Number.isInteger(row.qty) && row.qty > 0
+          ).map((row) => ({ ...row, isNew: false }));
+        } catch { return []; }
+      }
+      function saveCart() {
+        try {
+          localStorage.setItem("maison-verrel-cart", JSON.stringify(cart.map(({ id, k, size, qty }) => ({ id, k, size, qty }))));
+        } catch {}
+      }
+      let cart = loadCart();
+      let nextCartId = cart.reduce((next, row) => Math.max(next, row.id + 1), 1);
 
       function showNote(msg) {
         quietNote.textContent = msg;
@@ -2719,7 +2730,7 @@
 
       viewProductBtn.addEventListener("click", () => {
         if (qvIdx >= 0) {
-          showNote(`${NAMES[items[qvIdx].k]} — Tailored to order`);
+          showNote(`${NAMES[items[qvIdx].k]} — ${t("tailored")}`);
         }
       });
 
@@ -2885,11 +2896,12 @@
       drawerClose.addEventListener("click", () => setDrawerOpen(false));
 
       function renderCart(animateNew) {
+        saveCart();
         const count = cart.reduce((sum, r) => sum + r.qty, 0);
         const total = count * PRICE;
 
         bagBadge.textContent = String(count);
-        bagBtn.setAttribute("aria-label", `Open shopping bag, ${count} item${count === 1 ? "" : "s"}`);
+        bagBtn.setAttribute("aria-label", currentLanguage === "ar" ? `فتح حقيبة التسوق، ${count} قطعة` : `Open shopping bag, ${count} item${count === 1 ? "" : "s"}`);
         drawerChip.textContent = String(count);
         drawerTotal.textContent = fmtMoney(total);
         checkoutBtn.disabled = count === 0;
@@ -2898,7 +2910,7 @@
         if (cart.length === 0) {
           const empty = document.createElement("div");
           empty.className = "drawer-empty";
-          empty.textContent = "Your bag is currently empty.";
+          empty.textContent = t("cartEmpty");
           drawerBody.appendChild(empty);
           return;
         }
@@ -2933,7 +2945,7 @@
 
           const meta = document.createElement("div");
           meta.className = "cart-meta";
-          meta.innerHTML = `Size ${row.size}<br>${fmtMoney(PRICE)}`;
+          meta.innerHTML = `${t("size")} ${row.size}<br>${fmtMoney(PRICE)}`;
 
           const controls = document.createElement("div");
           controls.className = "cart-controls";
@@ -2944,7 +2956,7 @@
           const dec = document.createElement("button");
           dec.type = "button";
           dec.className = "step-btn";
-          dec.setAttribute("aria-label", `Decrease quantity of ${NAMES[row.k]}`);
+          dec.setAttribute("aria-label", currentLanguage === "ar" ? `تقليل كمية ${NAMES[row.k]}` : `Decrease quantity of ${NAMES[row.k]}`);
           dec.innerHTML = "&minus;";
           dec.addEventListener("click", () => {
             if (row.qty > 1) {
@@ -2962,7 +2974,7 @@
           const inc = document.createElement("button");
           inc.type = "button";
           inc.className = "step-btn";
-          inc.setAttribute("aria-label", `Increase quantity of ${NAMES[row.k]}`);
+          inc.setAttribute("aria-label", currentLanguage === "ar" ? `زيادة كمية ${NAMES[row.k]}` : `Increase quantity of ${NAMES[row.k]}`);
           inc.textContent = "+";
           inc.addEventListener("click", () => {
             row.qty += 1;
@@ -2976,7 +2988,7 @@
           const trash = document.createElement("button");
           trash.type = "button";
           trash.className = "trash-btn";
-          trash.setAttribute("aria-label", `Remove ${NAMES[row.k]}`);
+          trash.setAttribute("aria-label", currentLanguage === "ar" ? `حذف ${NAMES[row.k]}` : `Remove ${NAMES[row.k]}`);
           trash.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>`;
           trash.addEventListener("click", () => {
             cart = cart.filter((r) => r.id !== row.id);
@@ -3005,16 +3017,23 @@
       checkoutBtn.addEventListener("click", () => {
         if (cart.length === 0) return;
         const total = cart.reduce((s, r) => s + r.qty, 0) * PRICE;
-        showNote(`Checkout ready — ${fmtMoney(total)}`);
+        showNote(t("checkoutNotice"));
       });
 
       /* -------------------------------------------------------------------
          12. Utility & nav link interactions
       ------------------------------------------------------------------- */
+      langToggle.addEventListener("click", () => {
+        applyLanguage(currentLanguage === "ar" ? "en" : "ar");
+      });
+      themeToggle.addEventListener("click", () => {
+        applyTheme(currentTheme === "light" ? "dark" : "light");
+      });
+
       document.querySelectorAll("[data-msg]").forEach((el) => {
         el.addEventListener("click", (e) => {
           e.preventDefault();
-          showNote(el.dataset.msg);
+          showNote(currentLanguage === "ar" && el.dataset.msgAr ? el.dataset.msgAr : el.dataset.msg);
         });
       });
 
@@ -3035,7 +3054,7 @@
       });
 
       document.getElementById("searchBtn").addEventListener("click", () => {
-        showNote("Browse all 20 silhouettes along the rail");
+        showNote(t("searchToast"));
       });
 
       document.getElementById("shopLink").addEventListener("click", () => {
@@ -3050,6 +3069,8 @@
          13. Boot
       ------------------------------------------------------------------- */
       handleResize();
+      applyTheme(currentTheme);
+      applyLanguage(currentLanguage, false);
       renderCart(false);
       requestAnimationFrame(tick);
 

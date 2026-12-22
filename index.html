@@ -1766,16 +1766,116 @@
         back:  PROXY_BASE + encodeURIComponent(SOURCES.back)
       };
 
-      const NAMES = [
-        "Noir Tailored Blazer",
-        "Ivory Belted Trench",
-        "Oxblood Silk Slip",
-        "Taupe Wool Blazer",
-        "Champagne Bias Slip",
-        "Pearl Silk Slip",
-        "Taupe Belted Trench",
-        "Oxblood Satin Gown"
+      const NAMES_EN = [
+        "Noir Tailored Blazer", "Ivory Belted Trench", "Oxblood Silk Slip",
+        "Taupe Wool Blazer", "Champagne Bias Slip", "Pearl Silk Slip",
+        "Taupe Belted Trench", "Oxblood Satin Gown"
       ];
+      const NAMES_AR = [
+        "سترة نوار مفصّلة", "معطف ترنش عاجي بحزام", "فستان حرير بلون أوكس بلود",
+        "سترة صوف بلون تاوب", "فستان حرير شامبانيا", "فستان حرير لؤلؤي",
+        "معطف ترنش تاوب بحزام", "فستان ساتان أوكس بلود"
+      ];
+      let NAMES = NAMES_AR;
+
+      const COPY = {
+        ar: {
+          ateliers:"مشاغلنا", care:"العناية", journal:"المجلة", signIn:"تسجيل الدخول",
+          home:"الرئيسية", atelier:"المشغل", rail:"مجموعة الأزياء", contact:"تواصل معنا",
+          search:"بحث", newCollection:"المجموعة الجديدة", eveningTailoring:"الأزياء المسائية والخياطة",
+          headline1:"إطلالات", headline2:"مصممة", headline3:"لتلفت", headline4:"الأنظار.",
+          hintMouse:"مرّر فوق قطعة واضغط لمعاينتها", hintTouch:"المس قطعة ثم اضغط مجددًا لمعاينتها",
+          footCopy:"حرير وصوف إيطالي فاخر.<br>تفصيل حسب الطلب. وأناقة تدوم.",
+          shopCollection:"تسوّق المجموعة", close:"إغلاق", front:"الأمام", back:"الخلف",
+          size:"المقاس", addToCart:"أضف إلى الحقيبة", viewProduct:"عرض تفاصيل القطعة",
+          cart:"حقيبة التسوق", estimatedTotal:"الإجمالي التقديري",
+          taxNote:"تُحسب الضرائب والشحن عند إتمام الطلب.", checkout:"إتمام الطلب",
+          cartEmpty:"حقيبتك فارغة حاليًا.", tailored:"تفصيل حسب الطلب",
+          checkoutNotice:"الدفع غير مفعّل بعد؛ لم يُرسل أي طلب ولم تُحصّل أي دفعة.",
+          searchToast:"تصفّح القطع العشرين على علاقة الأزياء",
+          openBag:"فتح حقيبة التسوق", closeCart:"إغلاق الحقيبة", quickView:"معاينة القطعة",
+          garmentView:"عرض القطعة", searchAria:"البحث في المجموعة",
+          switchLanguage:"Switch to English", switchThemeDark:"التبديل إلى الوضع الداكن",
+          switchThemeLight:"التبديل إلى الوضع الفاتح"
+        },
+        en: {
+          ateliers:"Our Ateliers", care:"Care", journal:"Journal", signIn:"Sign In",
+          home:"Home", atelier:"Atelier", rail:"The Rail", contact:"Contact",
+          search:"Search", newCollection:"NEW COLLECTION", eveningTailoring:"EVENING & TAILORING",
+          headline1:"Silhouettes", headline2:"that", headline3:"hang", headline4:"right.",
+          hintMouse:"Hover a piece · click to look closer", hintTouch:"Tap a piece · tap again to look closer",
+          footCopy:"Cut from Italian silk and wool.<br>Tailored to order. Made to last.",
+          shopCollection:"Shop the Collection", close:"Close", front:"Front", back:"Back",
+          size:"Size", addToCart:"Add to cart", viewProduct:"View product details",
+          cart:"Shopping bag", estimatedTotal:"Estimated total",
+          taxNote:"Taxes and shipping calculated at checkout.", checkout:"Checkout",
+          cartEmpty:"Your bag is currently empty.", tailored:"Tailored to order",
+          checkoutNotice:"Payments are not connected yet; no order was sent and no payment was taken.",
+          searchToast:"Browse all 20 silhouettes along the rail",
+          openBag:"Open shopping bag", closeCart:"Close shopping bag", quickView:"Quick view",
+          garmentView:"Garment view", searchAria:"Search collection",
+          switchLanguage:"التبديل إلى العربية", switchThemeDark:"Switch to dark mode",
+          switchThemeLight:"Switch to light mode"
+        }
+      };
+      let currentLanguage = (() => {
+        try { return localStorage.getItem("maison-verrel-language") === "en" ? "en" : "ar"; }
+        catch { return "ar"; }
+      })();
+      let currentTheme = (() => {
+        try { return localStorage.getItem("maison-verrel-theme") === "dark" ? "dark" : "light"; }
+        catch { return "light"; }
+      })();
+
+      function t(key) { return COPY[currentLanguage][key] || key; }
+
+      function applyTheme(theme) {
+        currentTheme = theme === "dark" ? "dark" : "light";
+        root.dataset.theme = currentTheme;
+        const dark = currentTheme === "dark";
+        themeToggle.textContent = dark ? "☀" : "☾";
+        themeToggle.setAttribute("aria-label", dark ? t("switchThemeLight") : t("switchThemeDark"));
+        themeToggle.title = dark ? t("switchThemeLight") : t("switchThemeDark");
+        try { localStorage.setItem("maison-verrel-theme", currentTheme); } catch {}
+      }
+
+      function applyLanguage(language, refreshCart = true) {
+        currentLanguage = language === "en" ? "en" : "ar";
+        NAMES = currentLanguage === "ar" ? NAMES_AR : NAMES_EN;
+        root.lang = currentLanguage;
+        root.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (COPY[currentLanguage][key] !== undefined) el.textContent = COPY[currentLanguage][key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (COPY[currentLanguage][key] !== undefined) el.innerHTML = COPY[currentLanguage][key];
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+          const key = el.dataset.i18nAria;
+          if (COPY[currentLanguage][key] !== undefined) el.setAttribute("aria-label", COPY[currentLanguage][key]);
+        });
+        langToggle.textContent = currentLanguage === "ar" ? "EN" : "عربي";
+        langToggle.setAttribute("aria-label", t("switchLanguage"));
+        langToggle.title = t("switchLanguage");
+        document.title = currentLanguage === "ar" ? "Maison Verrel — منصة الأزياء التفاعلية" : "Maison Verrel — The Rail";
+        const description = document.querySelector('meta[name="description"]');
+        if (description) description.content = currentLanguage === "ar"
+          ? "اكتشف Maison Verrel: تجربة أزياء تفاعلية مع علاقة ملابس فاخرة ومعاينة القطع وحقيبة تسوق."
+          : "Discover Maison Verrel: an interactive luxury fashion collection with a boutique clothing rail, garment previews, and a shopping bag.";
+        if (typeof qvIdx !== "undefined" && qvIdx >= 0) {
+          const selectedName = NAMES[items[qvIdx].k];
+          qvName.textContent = selectedName;
+          qvMetaName.textContent = selectedName;
+        }
+        if (typeof hoveredIdx !== "undefined" && hoveredIdx >= 0) {
+          hoverLabelName.textContent = NAMES[items[hoveredIdx].k];
+        }
+        if (refreshCart && typeof renderCart === "function") renderCart(false);
+        try { localStorage.setItem("maison-verrel-language", currentLanguage); } catch {}
+        applyTheme(currentTheme);
+      }
 
       const PRICE = 690;
 
@@ -1851,6 +1951,8 @@
       ------------------------------------------------------------------- */
       const root = document.documentElement;
       const body = document.body;
+      const langToggle = document.getElementById("langToggle");
+      const themeToggle = document.getElementById("themeToggle");
       const page = document.getElementById("page");
       const railSvg = document.getElementById("railSvg");
       const railShadow = document.getElementById("railShadow");

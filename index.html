@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en" class="is-loading">
+<html lang="ar" dir="rtl" class="is-loading" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Maison Verrel — The Rail</title>
-  <meta name="description" content="A luxury fashion storefront hero featuring an interactive curved gold clothing rail with twenty garments, pendulum physics, quick-view inspection, fly-to-bag cart animation, and a slide-out cart drawer." />
+  <title>Maison Verrel — منصة الأزياء التفاعلية</title>
+  <meta name="description" content="Discover Maison Verrel: an interactive luxury fashion collection with a boutique clothing rail, garment previews, and a shopping bag." />
   <meta property="og:title" content="Maison Verrel — The Rail" />
   <meta property="og:description" content="Silhouettes that hang right. Evening & tailoring on an interactive curved gold rail." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://images.higgs.ai" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Inter";
@@ -1523,6 +1523,50 @@
         animation-delay: 0s !important;
       }
     }
+  
+    .pref-toggle{appearance:none;border:0;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:calc(17 * var(--u));padding:0;transition:opacity .2s ease,transform .2s ease}
+    .pref-toggle:hover{opacity:.68;transform:translateY(-1px)}
+    .lang-toggle{min-width:calc(34 * var(--u));height:calc(30 * var(--u));font-size:calc(11.5 * var(--u));font-weight:700;letter-spacing:.04em}
+    .theme-toggle{width:calc(24 * var(--u));height:calc(30 * var(--u));font-size:calc(20 * var(--u));line-height:1}
+    html[dir="rtl"] .nav-tools{direction:ltr;right:auto;left:calc(64 * var(--u))}
+    html[dir="rtl"] .wordmark{left:auto;right:calc(47 * var(--u))}
+    html[dir="rtl"] .utility{justify-content:flex-start;padding-left:calc(48 * var(--u));padding-right:0;direction:rtl}
+    html[dir="rtl"] .nav-links{direction:rtl}
+    html[dir="rtl"] .qv-info{text-align:right}
+    html[dir="rtl"] .qv-tabs,html[dir="rtl"] .qv-sizes{direction:rtl}
+    html[dir="rtl"] .drawer{direction:rtl;text-align:right}
+    html[dir="rtl"] .cart-meta{text-align:right}
+    html[dir="rtl"] .cart-controls{direction:ltr;justify-content:flex-end}
+    html[dir="rtl"] .drawer-total-row{direction:rtl}
+    html[dir="rtl"] body{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+    html[dir="rtl"] .wordmark{font-family:"Cormorant Garamond",Georgia,serif;direction:ltr}
+    html[data-theme="dark"]{color-scheme:dark;--bg:#151411;--utility:#211f1b;--ink:#f1ece4;--muted:#b9ae9f;--hairline:#403a32;--search-pill:#302c26;--tag:#2d2923;--black:#e9e1d6;--drawer-bg:#1d1b18}
+    html[data-theme="dark"] body,html[data-theme="dark"] .page{background:var(--bg);color:var(--ink)}
+    html[data-theme="dark"] .utility a,html[data-theme="dark"] .search-pill span{color:#c5bbad}
+    html[data-theme="dark"] .utility a:hover,html[data-theme="dark"] .nav-links a{color:var(--ink)}
+    html[data-theme="dark"] .utility a+a::before{color:#71695f}
+    html[data-theme="dark"] .search-pill svg,html[data-theme="dark"] .account-btn svg,html[data-theme="dark"] .bag-btn svg{filter:invert(1)}
+    html[data-theme="dark"] .foot-copy,html[data-theme="dark"] .hint-line,html[data-theme="dark"] .hover-label{color:#d1c8bb}
+    html[data-theme="dark"] .qv-info{color:var(--ink)}
+    html[data-theme="dark"] .qv-counter,html[data-theme="dark"] .qv-size-label,html[data-theme="dark"] .qv-meta,html[data-theme="dark"] .qv-meta-link{color:#c2b8a9}
+    html[data-theme="dark"] .qv-tab{color:#cfc5b7}
+    html[data-theme="dark"] .qv-tab.active{color:var(--ink);border-color:#d2c2a4}
+    html[data-theme="dark"] .size-pill{color:var(--ink);border-color:#51493e}
+    html[data-theme="dark"] .size-pill.selected{background:#e9e1d6;color:#181613;border-color:#e9e1d6}
+    html[data-theme="dark"] .qv-info .add-btn,html[data-theme="dark"] .checkout-btn{background:#e9e1d6;color:#181613}
+    html[data-theme="dark"] .qv-info .add-btn:hover,html[data-theme="dark"] .checkout-btn:hover{background:#d8cbb8;color:#181613}
+    html[data-theme="dark"] .drawer,html[data-theme="dark"] .drawer-head,html[data-theme="dark"] .drawer-body,html[data-theme="dark"] .drawer-foot{background:var(--drawer-bg)}
+    html[data-theme="dark"] .drawer{border-left-color:#3d372f}
+    html[data-theme="dark"] .drawer-title,html[data-theme="dark"] .drawer-total-label,html[data-theme="dark"] .drawer-total-val,html[data-theme="dark"] .cart-name{color:var(--ink)}
+    html[data-theme="dark"] .drawer-note,html[data-theme="dark"] .cart-meta,html[data-theme="dark"] .drawer-empty{color:#bcb2a4}
+    html[data-theme="dark"] .drawer-head,html[data-theme="dark"] .drawer-foot,html[data-theme="dark"] .cart-row{border-color:#403a32}
+    html[data-theme="dark"] .stepper{border-color:#51493e}
+    html[data-theme="dark"] .step-btn,html[data-theme="dark"] .trash-btn{color:var(--ink)}
+    html[data-theme="dark"] .step-btn:hover{background:#302c26}
+    html[data-theme="dark"] .cart-thumb{background:#29251f}
+    html[data-theme="dark"] .quiet-note{background:#e9e1d6;color:#181613}
+    @media(max-width:820px){.pref-toggle{margin-left:calc(14 * var(--u))}.lang-toggle{min-width:calc(32 * var(--u));font-size:calc(11 * var(--u))}.theme-toggle{width:calc(22 * var(--u));font-size:calc(19 * var(--u))}html[dir="rtl"] .wordmark{right:calc(20 * var(--u));left:auto}html[dir="rtl"] .nav-tools{left:calc(20 * var(--u));right:auto}}
+
   </style>
 </head>
 <body>
@@ -1530,10 +1574,10 @@
     <main class="stage" id="stage">
       <!-- Utility bar -->
       <div class="utility" aria-label="Utility navigation">
-        <a href="#ateliers" data-msg="Our Ateliers — Paris · Milan · Tokyo">Our Ateliers</a>
-        <a href="#care" data-msg="Garment care & complimentary pressing">Care</a>
-        <a href="#journal" data-msg="Journal — Autumn / Winter Notes">Journal</a>
-        <a href="#signin" data-msg="Client sign-in">Sign In</a>
+        <a href="#ateliers" data-msg="Our Ateliers — Paris · Milan · Tokyo" data-msg-ar="مشاغلنا — باريس · ميلانو · طوكيو" data-i18n="ateliers">مشاغلنا</a>
+        <a href="#care" data-msg="Garment care & complimentary pressing" data-msg-ar="العناية بالملابس وخدمة الكي المجانية" data-i18n="care">العناية</a>
+        <a href="#journal" data-msg="Journal — Autumn / Winter Notes" data-msg-ar="المجلة — ملاحظات الخريف والشتاء" data-i18n="journal">المجلة</a>
+        <a href="#signin" data-msg="Client sign-in" data-msg-ar="تسجيل دخول العملاء" data-i18n="signIn">تسجيل الدخول</a>
       </div>
 
       <!-- Nav row -->
@@ -1541,48 +1585,51 @@
         <a class="wordmark" href="#top" id="wordmark">Maison Verrel</a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#home" data-action="reset">Home</a>
-          <a href="#atelier" data-msg="Atelier — Cut to order in Milan & Paris">Atelier</a>
-          <a href="#rail" data-action="reset">The Rail</a>
-          <a href="#contact" data-msg="Client concierge — concierge@maisonverrel.com">Contact</a>
+          <a href="#home" data-action="reset" data-i18n="home">الرئيسية</a>
+          <a href="#atelier" data-msg="Atelier — Cut to order in Milan & Paris" data-msg-ar="المشغل — تفصيل حسب الطلب في ميلانو وباريس" data-i18n="atelier">المشغل</a>
+          <a href="#rail" data-action="reset" data-i18n="rail">مجموعة الأزياء</a>
+          <a href="#contact" data-msg="Client concierge — concierge@maisonverrel.com" data-msg-ar="خدمة العملاء — concierge@maisonverrel.com" data-i18n="contact">تواصل معنا</a>
         </nav>
 
         <div class="nav-tools">
-          <button type="button" class="search-pill" id="searchBtn" aria-label="Search collection">
+          <button type="button" class="search-pill" id="searchBtn" aria-label="البحث في المجموعة" data-i18n-aria="searchAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="#2A2420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="7"></circle>
               <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
             </svg>
-            <span>Search</span>
+            <span data-i18n="search">بحث</span>
           </button>
 
-          <button type="button" class="icon-btn account-btn" id="accountBtn" aria-label="Account" data-msg="Client account">
+          <button type="button" class="icon-btn account-btn" id="accountBtn" aria-label="حساب العميل" data-msg="Client account" data-msg-ar="حساب العميل">
             <svg viewBox="0 0 24 24" fill="none" stroke="#1A1716" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="8" r="4"></circle>
               <path d="M4.5 20c0-3.9 3.4-6.5 7.5-6.5s7.5 2.6 7.5 6.5"></path>
             </svg>
           </button>
 
-          <button type="button" class="icon-btn bag-btn" id="bagBtn" aria-label="Open shopping bag, 3 items">
+          <button type="button" class="pref-toggle lang-toggle" id="langToggle" aria-label="التبديل إلى الإنجليزية" title="التبديل إلى الإنجليزية">EN</button>
+          <button type="button" class="pref-toggle theme-toggle" id="themeToggle" aria-label="التبديل إلى الوضع الداكن" title="التبديل إلى الوضع الداكن">☾</button>
+
+          <button type="button" class="icon-btn bag-btn" id="bagBtn" aria-label="فتح حقيبة التسوق" data-i18n-aria="openBag">
             <svg viewBox="0 0 24 24" fill="none" stroke="#1A1716" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5.5 8.5h13l1.3 11.5H4.2L5.5 8.5Z"></path>
               <path d="M8.5 8.5V6.7a3.5 3.5 0 0 1 7 0v1.8"></path>
             </svg>
-            <span class="bag-badge" id="bagBadge">3</span>
+            <span class="bag-badge" id="bagBadge">0</span>
           </button>
         </div>
       </header>
 
       <!-- Eyebrow -->
       <div class="eyebrow">
-        <span class="eyebrow-left">NEW COLLECTION</span>
+        <span class="eyebrow-left" data-i18n="newCollection">المجموعة الجديدة</span>
         <span class="eyebrow-sep" aria-hidden="true"></span>
-        <span class="eyebrow-right">EVENING &amp; TAILORING</span>
+        <span class="eyebrow-right" data-i18n="eveningTailoring">الأزياء المسائية والخياطة</span>
       </div>
 
       <!-- Headline -->
       <h1 class="headline" id="headline">
-        <span class="hl-word hl-w0">Silhouettes</span><span class="hl-word hl-w1">that</span><span class="hl-word hl-w2">hang</span><span class="hl-word hl-w3">right.</span>
+        <span class="hl-word hl-w0" data-i18n="headline1">إطلالات</span><span class="hl-word hl-w1" data-i18n="headline2">مصممة</span><span class="hl-word hl-w2" data-i18n="headline3">لتلفت</span><span class="hl-word hl-w3" data-i18n="headline4">الأنظار.</span>
       </h1>
 
       <!-- Curved gold clothing rail SVG -->
@@ -1609,8 +1656,8 @@
       <div class="foot-left" id="footLeft">
         <div class="hint-line">
           <span class="hint-rule" aria-hidden="true"></span>
-          <span class="hint-mouse">Hover a piece &middot; click to look closer</span>
-          <span class="hint-touch">Tap a piece &middot; tap again to look closer</span>
+          <span class="hint-mouse" data-i18n="hintMouse">مرّر فوق قطعة واضغط لمعاينتها</span>
+          <span class="hint-touch" data-i18n="hintTouch">المس قطعة ثم اضغط مجددًا لمعاينتها</span>
         </div>
         <div class="hover-label" aria-live="polite">
           <span class="hover-label-name" id="hoverLabelName"></span>
@@ -1623,9 +1670,9 @@
       </div>
 
       <div class="foot-right">
-        <p class="foot-copy">Cut from Italian silk and wool.<br />Tailored to order. Made to last.</p>
+        <p class="foot-copy" data-i18n-html="footCopy">حرير وصوف إيطالي فاخر.<br />تفصيل حسب الطلب. وأناقة تدوم.</p>
         <button type="button" class="shop-link" id="shopLink">
-          <span>Shop the Collection</span>
+          <span data-i18n="shopCollection">تسوّق المجموعة</span>
           <svg viewBox="0 0 15 10" fill="none" stroke="#1A1716" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="0.7" y1="5" x2="14" y2="5"></line>
             <polyline points="9.8,1 14,5 9.8,9"></polyline>
@@ -1635,15 +1682,15 @@
     </main>
 
     <!-- Full-screen Quick View layer -->
-    <section class="qv" id="qv" aria-hidden="true" aria-label="Quick view">
+    <section class="qv" id="qv" aria-hidden="true" aria-label="معاينة القطعة" data-i18n-aria="quickView">
       <div class="qv-rod" id="qvRod" aria-hidden="true"></div>
       <div class="qv-img" id="qvImg">
         <div class="qv-face active" id="qvFront"></div>
         <div class="qv-face" id="qvBack"></div>
       </div>
 
-      <button type="button" class="qv-close" id="qvClose" aria-label="Close quick view">
-        <span>Close</span>
+      <button type="button" class="qv-close" id="qvClose" aria-label="إغلاق المعاينة" data-i18n-aria="close">
+        <span data-i18n="close">إغلاق</span>
         <span aria-hidden="true">&times;</span>
       </button>
 
@@ -1651,34 +1698,34 @@
         <div class="qv-item qv-counter" id="qvCounter">1 / 20</div>
         <h2 class="qv-item qv-name" id="qvName">Noir Tailored Blazer</h2>
         <div class="qv-item qv-price" id="qvPrice">$690.00</div>
-        <div class="qv-item qv-tabs" role="tablist" aria-label="Garment view">
-          <button type="button" class="qv-tab active" role="tab" aria-selected="true" data-view="front" id="tabFront">Front</button>
-          <button type="button" class="qv-tab" role="tab" aria-selected="false" data-view="back" id="tabBack">Back</button>
+        <div class="qv-item qv-tabs" role="tablist" aria-label="عرض القطعة" data-i18n-aria="garmentView">
+          <button type="button" class="qv-tab active" role="tab" aria-selected="true" data-view="front" id="tabFront" data-i18n="front">الأمام</button>
+          <button type="button" class="qv-tab" role="tab" aria-selected="false" data-view="back" id="tabBack" data-i18n="back">الخلف</button>
         </div>
-        <div class="qv-item qv-size-label">Size</div>
+        <div class="qv-item qv-size-label" data-i18n="size">المقاس</div>
         <div class="qv-item qv-sizes" role="radiogroup" aria-label="Select size">
           <button type="button" class="size-pill selected" role="radio" aria-checked="true" data-size="S">S</button>
           <button type="button" class="size-pill" role="radio" aria-checked="false" data-size="M">M</button>
           <button type="button" class="size-pill" role="radio" aria-checked="false" data-size="L">L</button>
           <button type="button" class="size-pill" role="radio" aria-checked="false" data-size="XL">XL</button>
         </div>
-        <button type="button" class="qv-item add-btn" id="addToCartBtn">Add to cart</button>
+        <button type="button" class="qv-item add-btn" id="addToCartBtn" data-i18n="addToCart">أضف إلى الحقيبة</button>
         <div class="qv-item qv-meta">
           <span id="qvMetaName">Noir Tailored Blazer</span>
-          <button type="button" class="qv-meta-link" id="viewProductBtn">View product page</button>
+          <button type="button" class="qv-meta-link" id="viewProductBtn" data-i18n="viewProduct">عرض تفاصيل القطعة</button>
         </div>
       </div>
     </section>
   </div>
 
   <!-- Slide-out Cart Drawer -->
-  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Shopping cart">
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="حقيبة التسوق" data-i18n-aria="cart">
     <div class="drawer-head">
       <div class="drawer-title-wrap">
-        <h2 class="drawer-title">Cart</h2>
-        <span class="drawer-chip" id="drawerChip">3</span>
+        <h2 class="drawer-title" data-i18n="cart">حقيبة التسوق</h2>
+        <span class="drawer-chip" id="drawerChip">0</span>
       </div>
-      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close cart">
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق الحقيبة" data-i18n-aria="closeCart">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="3" x2="13" y2="13"></line>
           <line x1="13" y1="3" x2="3" y2="13"></line>
@@ -1690,11 +1737,11 @@
 
     <div class="drawer-foot">
       <div class="drawer-total-row">
-        <span class="drawer-total-label">Estimated total</span>
-        <span class="drawer-total-val" id="drawerTotal">$2,070.00</span>
+        <span class="drawer-total-label" data-i18n="estimatedTotal">الإجمالي التقديري</span>
+        <span class="drawer-total-val" id="drawerTotal">$0.00</span>
       </div>
-      <p class="drawer-note">Taxes and shipping calculated at checkout.</p>
-      <button type="button" class="checkout-btn" id="checkoutBtn">Checkout</button>
+      <p class="drawer-note" data-i18n="taxNote">تُحسب الضرائب والشحن عند إتمام الطلب.</p>
+      <button type="button" class="checkout-btn" id="checkoutBtn" data-i18n="checkout">إتمام الطلب</button>
     </div>
   </aside>
 

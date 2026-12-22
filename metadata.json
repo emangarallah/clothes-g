@@ -1,6 +1,6 @@
 {
   "name": "Maison Verrel — The Rail",
-  "description": "A luxury fashion storefront hero featuring an interactive curved gold clothing rail with twenty garments, pendulum physics, quick-view inspection, fly-to-bag cart animation, and a slide-out cart drawer.",
+  "description": "A bilingual Arabic and English interactive luxury fashion storefront with RTL/LTR support, light and dark themes, an animated clothing rail, garment previews, and a locally persisted shopping bag.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

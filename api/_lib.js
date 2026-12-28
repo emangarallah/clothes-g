@@ -42,3 +42,5 @@ export function sessionEmail(req) {
 export function requireAdmin(req,res) {
   const email=sessionEmail(req); if(!email){send(res,401,{error:"يلزم تسجيل الدخول"});return null;} return email;
 }
+
+export default function handler(req,res) { res.statusCode=404; res.end("Not found"); }

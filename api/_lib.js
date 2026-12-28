@@ -14,7 +14,7 @@ export function send(res, status, data, headers={}) {
 }
 export async function body(req) {
   if (req.body && typeof req.body === "object") return req.body;
-  let raw=""; for await (const chunk of req) { raw += chunk; if (raw.length > 2_000_000) throw new Error("حجم البيانات كبير"); }
+  let raw=""; for await (const chunk of req) { raw += chunk; if (raw.length > 4_000_000) throw new Error("حجم البيانات كبير؛ اختر صورة أصغر"); }
   return raw ? JSON.parse(raw) : {};
 }
 export function hashPassword(password, salt=randomBytes(16).toString("hex")) {

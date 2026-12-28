@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Maison Verrel — منصة الأزياء التفاعلية</title>
-  <meta name="description" content="Discover Maison Verrel: an interactive luxury fashion collection with a boutique clothing rail, garment previews, and a shopping bag." />
+  <title>مخور | متجر المخاوير الإماراتية</title>
+  <meta name="description" content="مخور — متجر متخصص في المخاوير الإماراتية بتصاميم أنيقة وتفاصيل تطريز راقية." />
   <meta property="og:title" content="Maison Verrel — The Rail" />
   <meta property="og:description" content="Silhouettes that hang right. Evening & tailoring on an interactive curved gold rail." />
   <meta property="og:type" content="website" />
@@ -1777,53 +1777,55 @@
       };
 
       const NAMES_EN = [
-        "Noir Tailored Blazer", "Ivory Belted Trench", "Oxblood Silk Slip",
-        "Taupe Wool Blazer", "Champagne Bias Slip", "Pearl Silk Slip",
-        "Taupe Belted Trench", "Oxblood Satin Gown"
+        "Emirati Embroidered Makhwar", "Royal Jalabiya Makhwar", "Pearl Beaded Makhwar",
+        "Heritage Floral Makhwar", "Golden Thread Makhwar", "Soft Chiffon Makhwar",
+        "Luxury Occasion Makhwar", "Classic Emirati Makhwar"
       ];
       const NAMES_AR = [
-        "سترة نوار مفصّلة", "معطف ترنش عاجي بحزام", "فستان حرير بلون أوكس بلود",
-        "سترة صوف بلون تاوب", "فستان حرير شامبانيا", "فستان حرير لؤلؤي",
-        "معطف ترنش تاوب بحزام", "فستان ساتان أوكس بلود"
+        "مخور إماراتي بتطريز ناعم", "مخور ملكي بتفاصيل راقية", "مخور لؤلؤي فاخر",
+        "مخور بنقوش زهرية تراثية", "مخور بخيوط ذهبية", "مخور شيفون ناعم",
+        "مخور للمناسبات الفاخرة", "مخور إماراتي كلاسيكي"
       ];
       let NAMES = NAMES_AR;
 
       const COPY = {
         ar: {
-          ateliers:"مشاغلنا", care:"العناية", journal:"المجلة", signIn:"تسجيل الدخول",
-          home:"الرئيسية", atelier:"المشغل", rail:"مجموعة الأزياء", contact:"تواصل معنا",
-          search:"بحث", newCollection:"المجموعة الجديدة", eveningTailoring:"الأزياء المسائية والخياطة",
-          headline1:"إطلالات", headline2:"مصممة", headline3:"لتلفت", headline4:"الأنظار.",
-          hintMouse:"مرّر فوق قطعة واضغط لمعاينتها", hintTouch:"المس قطعة ثم اضغط مجددًا لمعاينتها",
-          footCopy:"حرير وصوف إيطالي فاخر.<br>تفصيل حسب الطلب. وأناقة تدوم.",
-          shopCollection:"تسوّق المجموعة", close:"إغلاق", front:"الأمام", back:"الخلف",
-          size:"المقاس", addToCart:"أضف إلى الحقيبة", viewProduct:"عرض تفاصيل القطعة",
+          ateliers:"تشكيلاتنا", care:"تفاصيل الأقمشة", journal:"دليل المخاوير", signIn:"حسابي",
+          home:"الرئيسية", atelier:"عن مخور", rail:"المخاوير", contact:"تواصلي معنا",
+          search:"بحث", newCollection:"تشكيلة المخاوير الجديدة", eveningTailoring:"مخاوير إماراتية للمناسبات",
+          headline1:"أناقة", headline2:"المخور", headline3:"الإماراتي", headline4:"الأصيل.",
+          hintMouse:"مرّري فوق المخور واضغطي لمشاهدة التفاصيل", hintTouch:"المسي المخور لمعاينة تفاصيله",
+          footCopy:"مخاوير بتفاصيل أنثوية راقية.<br>أناقة إماراتية تليق بكل مناسبة.",
+          shopCollection:"اكتشفي المخاوير", close:"إغلاق", front:"الأمام", back:"الخلف",
+          size:"المقاس", addToCart:"أضيفي إلى الحقيبة", viewProduct:"تفاصيل المخور",
           cart:"حقيبة التسوق", estimatedTotal:"الإجمالي التقديري",
-          taxNote:"تُحسب الضرائب والشحن عند إتمام الطلب.", checkout:"إتمام الطلب",
-          cartEmpty:"حقيبتك فارغة حاليًا.", tailored:"تفصيل حسب الطلب",
-          checkoutNotice:"الدفع غير مفعّل بعد؛ لم يُرسل أي طلب ولم تُحصّل أي دفعة.",
-          searchToast:"تصفّح القطع العشرين على علاقة الأزياء",
+          taxNote:"يتم تأكيد السعر والتوصيل عند إتمام الطلب.", checkout:"تأكيد الطلب",
+          cartEmpty:"حقيبتك فارغة حاليًا.", tailored:"تفاصيل التصميم",
+          checkoutNotice:"ربط الطلبات والدفع لم يكتمل بعد؛ لم يتم إرسال طلب أو تحصيل دفعة."
+          searchToast:"اكتشفي تشكيلة المخاوير الإماراتية",
           openBag:"فتح حقيبة التسوق", closeCart:"إغلاق الحقيبة", quickView:"معاينة القطعة",
           garmentView:"عرض القطعة", searchAria:"البحث في المجموعة",
+          priceOnRequest:"السعر عند الطلب",
           switchLanguage:"Switch to English", switchThemeDark:"التبديل إلى الوضع الداكن",
           switchThemeLight:"التبديل إلى الوضع الفاتح"
         },
         en: {
-          ateliers:"Our Ateliers", care:"Care", journal:"Journal", signIn:"Sign In",
-          home:"Home", atelier:"Atelier", rail:"The Rail", contact:"Contact",
-          search:"Search", newCollection:"NEW COLLECTION", eveningTailoring:"EVENING & TAILORING",
-          headline1:"Silhouettes", headline2:"that", headline3:"hang", headline4:"right.",
-          hintMouse:"Hover a piece · click to look closer", hintTouch:"Tap a piece · tap again to look closer",
-          footCopy:"Cut from Italian silk and wool.<br>Tailored to order. Made to last.",
-          shopCollection:"Shop the Collection", close:"Close", front:"Front", back:"Back",
-          size:"Size", addToCart:"Add to cart", viewProduct:"View product details",
+          ateliers:"Collections", care:"Fabric details", journal:"Makhwar guide", signIn:"My account",
+          home:"Home", atelier:"About Mokhoor", rail:"Makhawir", contact:"Contact us",
+          search:"Search", newCollection:"NEW MAKHawIR COLLECTION", eveningTailoring:"EMIRATI MAKHAWIR FOR OCCASIONS",
+          headline1:"Timeless", headline2:"Emirati", headline3:"Makhwar", headline4:"Elegance.",
+          hintMouse:"Hover over a makhwar · click to explore", hintTouch:"Tap a makhwar to preview its details",
+          footCopy:"Makhawir with refined feminine details.<br>Emirati elegance for every occasion.",
+          shopCollection:"Explore Makhawir", close:"Close", front:"Front", back:"Back",
+          size:"Size", addToCart:"Add to bag", viewProduct:"Makhwar details",
           cart:"Shopping bag", estimatedTotal:"Estimated total",
-          taxNote:"Taxes and shipping calculated at checkout.", checkout:"Checkout",
-          cartEmpty:"Your bag is currently empty.", tailored:"Tailored to order",
-          checkoutNotice:"Payments are not connected yet; no order was sent and no payment was taken.",
-          searchToast:"Browse all 20 silhouettes along the rail",
+          taxNote:"Price and delivery are confirmed when you place your order.", checkout:"Confirm order",
+          cartEmpty:"Your bag is currently empty.", tailored:"Design details",
+          checkoutNotice:"Order submission and payments are not connected yet; no order was sent and no payment was taken."
+          searchToast:"Explore the Emirati makhawir collection",
           openBag:"Open shopping bag", closeCart:"Close shopping bag", quickView:"Quick view",
           garmentView:"Garment view", searchAria:"Search collection",
+          priceOnRequest:"Price on request",
           switchLanguage:"التبديل إلى العربية", switchThemeDark:"Switch to dark mode",
           switchThemeLight:"Switch to light mode"
         }
@@ -1869,11 +1871,11 @@
         langToggle.textContent = currentLanguage === "ar" ? "EN" : "عربي";
         langToggle.setAttribute("aria-label", t("switchLanguage"));
         langToggle.title = t("switchLanguage");
-        document.title = currentLanguage === "ar" ? "Maison Verrel — منصة الأزياء التفاعلية" : "Maison Verrel — The Rail";
+        document.title = currentLanguage === "ar" ? "مخور | متجر المخاوير الإماراتية" : "Mokhoor | Emirati Makhawir Boutique";
         const description = document.querySelector('meta[name="description"]');
         if (description) description.content = currentLanguage === "ar"
-          ? "اكتشف Maison Verrel: تجربة أزياء تفاعلية مع علاقة ملابس فاخرة ومعاينة القطع وحقيبة تسوق."
-          : "Discover Maison Verrel: an interactive luxury fashion collection with a boutique clothing rail, garment previews, and a shopping bag.";
+          ? "مخور — متجر متخصص في المخاوير الإماراتية بتصاميم أنيقة وتفاصيل تطريز راقية."
+          : "Mokhoor — an online boutique for elegant Emirati makhawir and embroidered designs.";
         if (typeof qvIdx !== "undefined" && qvIdx >= 0) {
           const selectedName = NAMES[items[qvIdx].k];
           qvName.textContent = selectedName;
@@ -2012,7 +2014,7 @@
       const hoverNoneMQ = window.matchMedia("(hover: none)");
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-      const fmtMoney = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtMoney = (_n) => t("priceOnRequest");
 
       function applyCropStyle(el, view, k, scale, centerOnHook = true) {
         const [y, h, hookX] = CROPS[view][k];

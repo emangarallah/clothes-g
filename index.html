@@ -1671,7 +1671,7 @@
         </div>
         <div class="hover-label" aria-live="polite">
           <span class="hover-label-name" id="hoverLabelName"></span>
-          <span class="hover-label-price" id="hoverLabelPrice">$690.00</span>
+          <span class="hover-label-price" id="hoverLabelPrice">690 د.إ</span>
         </div>
       </div>
 
@@ -1707,7 +1707,7 @@
       <div class="qv-info" id="qvInfo">
         <div class="qv-item qv-counter" id="qvCounter">1 / 20</div>
         <h2 class="qv-item qv-name" id="qvName">مخور إماراتي بتطريز ناعم</h2>
-        <div class="qv-item qv-price" id="qvPrice">$690.00</div>
+        <div class="qv-item qv-price" id="qvPrice">690 د.إ</div>
         <div class="qv-item qv-tabs" role="tablist" aria-label="عرض القطعة" data-i18n-aria="garmentView">
           <button type="button" class="qv-tab active" role="tab" aria-selected="true" data-view="front" id="tabFront" data-i18n="front">الأمام</button>
           <button type="button" class="qv-tab" role="tab" aria-selected="false" data-view="back" id="tabBack" data-i18n="back">الخلف</button>
@@ -1880,9 +1880,11 @@
           const selectedName = NAMES[items[qvIdx].k];
           qvName.textContent = selectedName;
           qvMetaName.textContent = selectedName;
+          qvPrice.textContent = fmtMoney(priceFor(items[qvIdx].k));
         }
         if (typeof hoveredIdx !== "undefined" && hoveredIdx >= 0) {
           hoverLabelName.textContent = NAMES[items[hoveredIdx].k];
+          hoverLabelPrice.textContent = fmtMoney(priceFor(items[hoveredIdx].k));
         }
         if (refreshCart && typeof renderCart === "function") renderCart(false);
         try { localStorage.setItem("maison-verrel-language", currentLanguage); } catch {}
@@ -1993,6 +1995,8 @@
       const qvInfo = document.getElementById("qvInfo");
       const qvCounter = document.getElementById("qvCounter");
       const qvName = document.getElementById("qvName");
+      const qvPrice = document.getElementById("qvPrice");
+      const hoverLabelPrice = document.getElementById("hoverLabelPrice");
       const qvMetaName = document.getElementById("qvMetaName");
       const tabFront = document.getElementById("tabFront");
       const tabBack = document.getElementById("tabBack");
@@ -2017,7 +2021,10 @@
       const hoverNoneMQ = window.matchMedia("(hover: none)");
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-      const fmtMoney = (_n) => t("priceOnRequest");
+      const fmtMoney = (amount) => {
+        const value = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Number(amount) || 0);
+        return currentLanguage === "ar" ? `${value} د.إ` : `AED ${value}`;
+      };
 
       function applyCropStyle(el, view, k, scale, centerOnHook = true) {
         const [y, h, hookX] = CROPS[view][k];
@@ -2124,7 +2131,7 @@
 
         const tag = document.createElement("div");
         tag.className = "tag";
-        tag.textContent = "$" + priceFor(k);
+        tag.textContent = String(priceFor(k));
         tag.style.transform = `rotate(${TAG_ROT[i % TAG_ROT.length]}deg)`;
 
         lift.appendChild(sideFace);
@@ -2184,6 +2191,7 @@
           const item = items[hoveredIdx];
           item.el.classList.add("hov");
           hoverLabelName.textContent = NAMES[item.k];
+          hoverLabelPrice.textContent = fmtMoney(priceFor(item.k));
           footLeft.classList.add("show-label");
         } else {
           footLeft.classList.remove("show-label");
@@ -2626,6 +2634,7 @@
         qvCounter.textContent = `${idx + 1} / ${items.length}`;
         qvName.textContent = NAMES[k];
         qvMetaName.textContent = NAMES[k];
+        qvPrice.textContent = fmtMoney(priceFor(k));
         setQuickViewTabs("front");
         setSelectedSize("S");
 

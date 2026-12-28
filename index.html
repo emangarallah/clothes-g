@@ -1801,7 +1801,7 @@
           cart:"حقيبة التسوق", estimatedTotal:"الإجمالي التقديري",
           taxNote:"يتم تأكيد السعر والتوصيل عند إتمام الطلب.", checkout:"تأكيد الطلب",
           cartEmpty:"حقيبتك فارغة حاليًا.", tailored:"تفاصيل التصميم",
-          checkoutNotice:"ربط الطلبات والدفع لم يكتمل بعد؛ لم يتم إرسال طلب أو تحصيل دفعة."
+          checkoutNotice:"ربط الطلبات والدفع لم يكتمل بعد؛ لم يتم إرسال طلب أو تحصيل دفعة.",
           searchToast:"اكتشفي تشكيلة المخاوير الإماراتية",
           openBag:"فتح حقيبة التسوق", closeCart:"إغلاق الحقيبة", quickView:"معاينة القطعة",
           garmentView:"عرض القطعة", searchAria:"البحث في المجموعة",
@@ -1821,7 +1821,7 @@
           cart:"Shopping bag", estimatedTotal:"Estimated total",
           taxNote:"Price and delivery are confirmed when you place your order.", checkout:"Confirm order",
           cartEmpty:"Your bag is currently empty.", tailored:"Design details",
-          checkoutNotice:"Order submission and payments are not connected yet; no order was sent and no payment was taken."
+          checkoutNotice:"Order submission and payments are not connected yet; no order was sent and no payment was taken.",
           searchToast:"Explore the Emirati makhawir collection",
           openBag:"Open shopping bag", closeCart:"Close shopping bag", quickView:"Quick view",
           garmentView:"Garment view", searchAria:"Search collection",
@@ -1889,7 +1889,10 @@
         applyTheme(currentTheme);
       }
 
-      const PRICE = 690;
+      // Sample prices are intentionally centralized here so the shop owner can edit them easily.
+      // Order: embroidered, royal, pearl, floral, golden, chiffon, occasion, classic.
+      const PRODUCT_PRICES = [690, 790, 850, 720, 890, 650, 990, 740];
+      const priceFor = (productIndex) => PRODUCT_PRICES[productIndex] ?? PRODUCT_PRICES[0];
 
       // Exact measured crop table: [y, h, hookX] in sheet pixels (1360 x 2048)
       const CROPS = {
@@ -2121,7 +2124,7 @@
 
         const tag = document.createElement("div");
         tag.className = "tag";
-        tag.textContent = "$" + PRICE;
+        tag.textContent = "$" + priceFor(k);
         tag.style.transform = `rotate(${TAG_ROT[i % TAG_ROT.length]}deg)`;
 
         lift.appendChild(sideFace);
@@ -2133,7 +2136,7 @@
         const hit = document.createElement("button");
         hit.type = "button";
         hit.className = "hit";
-        hit.setAttribute("aria-label", currentLanguage === "ar" ? `${NAMES[k]}، السعر ${PRICE}` : `${NAMES[k]}, ${PRICE}`);
+        hit.setAttribute("aria-label", currentLanguage === "ar" ? `${NAMES[k]}، السعر ${priceFor(k)}` : `${NAMES[k]}, ${priceFor(k)}`);
 
         g.appendChild(shadow);
         g.appendChild(drop);
@@ -2910,7 +2913,7 @@
       function renderCart(animateNew) {
         saveCart();
         const count = cart.reduce((sum, r) => sum + r.qty, 0);
-        const total = count * PRICE;
+        const total = cart.reduce((sum, row) => sum + row.qty * priceFor(row.k), 0);
 
         bagBadge.textContent = String(count);
         bagBtn.setAttribute("aria-label", currentLanguage === "ar" ? `فتح حقيبة التسوق، ${count} قطعة` : `Open shopping bag, ${count} item${count === 1 ? "" : "s"}`);
@@ -2957,7 +2960,7 @@
 
           const meta = document.createElement("div");
           meta.className = "cart-meta";
-          meta.innerHTML = `${t("size")} ${row.size}<br>${fmtMoney(PRICE)}`;
+          meta.innerHTML = `${t("size")} ${row.size}<br>${fmtMoney(priceFor(row.k))}`;
 
           const controls = document.createElement("div");
           controls.className = "cart-controls";
@@ -3017,7 +3020,7 @@
           // Line total
           const lineTotal = document.createElement("div");
           lineTotal.className = "cart-line-total";
-          lineTotal.textContent = fmtMoney(row.qty * PRICE);
+          lineTotal.textContent = fmtMoney(row.qty * priceFor(row.k));
 
           el.appendChild(thumb);
           el.appendChild(details);
@@ -3028,7 +3031,7 @@
 
       checkoutBtn.addEventListener("click", () => {
         if (cart.length === 0) return;
-        const total = cart.reduce((s, r) => s + r.qty, 0) * PRICE;
+        const total = cart.reduce((sum, row) => sum + row.qty * priceFor(row.k), 0);
         showNote(t("checkoutNotice"));
       });
 
